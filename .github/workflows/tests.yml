@@ -30,7 +30,7 @@ jobs:
         # All three repos are public.
         pip install \
           "conservation-kernel @ git+https://github.com/wking53214/Conservation_Kernel.git@cc42d3fc57dec0dd71aabd478b9585d2852a793e" \
-          "tie-transcript-intelligence-engine @ git+https://github.com/wking53214/TIE.git@895ce7ec2bc10b747dbc0519c7def37a0f447150" \
+          "tie-transcript-intelligence-engine @ git+https://github.com/wking53214/TIE.git@fa2a41851921476de7ab2bf1b35a39f92da2f94c" \
           "cns @ git+https://github.com/wking53214/CNS.git@v4.4.0"
 
     - name: Run tests
