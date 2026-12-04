@@ -2,6 +2,21 @@
 
 ---
 
+## PROTOCOL DEVIATION
+
+**Protocol deviation: the blind phase this analysis builds on was not fully blind.**
+
+- **What the protocol required.** The blind structural fingerprint of this artifact, which this differential analysis takes as already completed, ran under an "ABSOLUTE BLINDNESS RULE" that said: "Do not perform a historical search. Do not inspect prior commits for conceptual comparison. Do not search the wider repository history for precedent."
+- **What happened.** The blind structural forensic report lists, under EXECUTED, "Reviewed entire git log surrounding this commit". The same report states "All historical knowledge explicitly excluded" and reports no conceptual comparison drawn from that review.
+- **Classification.**
+  - INSPECTED: surrounding git history was reviewed.
+  - INFERRED: no conceptual comparison was reported from that inspection.
+  - UNKNOWN: whether exposure could have influenced the analyst's structural interpretation.
+- **Consequence.** The findings below are therefore not an uncontaminated blind result. The deviation does not by itself invalidate them. The experiment was deliberately not rerun, because a rerun would add exposure rather than remove it.
+- **Source.** ChatGPT conversation 6aab6326: blindness rule in the assistant turn of 2026-09-18T17:40:40 (transcript lines 33681 to 33710); blind report pasted in the user turn of 2026-09-18T17:46:44 (lines 34463 and 35814); deviation recorded in the assistant turn of 2026-09-18T19:18:58 (lines 40853 to 40859: "record it as a protocol deviation", "I would not call this a perfectly uncontaminated blind experiment").
+
+---
+
 ## 1. EXPERIMENTAL QUESTION
 
 What architectural patterns appear in a fresh GEMS test-track implementation created in response to a user instruction that did not explicitly reference historical architectures, and what do those patterns reveal about competing explanations for recurring architectural structures?
