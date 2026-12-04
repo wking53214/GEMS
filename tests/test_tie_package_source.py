@@ -296,7 +296,7 @@ def test_a_real_tie_package_with_a_declared_gap_arrives_with_the_gap():
 
     source = SourceRecord(
         source_id="real-1",
-        content="A" * 300,
+        content="the call was escalated" + "A" * 278,
         provenance=Provenance(origin=OriginKind.HUMAN_ACCEPTED_AI),
     )
     coverage = segment_source(source, max_chars=100, not_inspected=[(100, 200)])
@@ -416,7 +416,7 @@ def test_a_real_tie_package_digested_by_the_tie_connector_reaches_the_artifact_u
 
     source = SourceRecord(
         source_id="real-2",
-        content="A" * 300,
+        content="the call was escalated" + "A" * 278,
         provenance=Provenance(origin=OriginKind.HUMAN),
     )
     coverage = segment_source(source, max_chars=100, not_inspected=[(100, 200)])
