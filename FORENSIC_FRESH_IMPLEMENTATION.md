@@ -5,6 +5,8 @@
 **Branch:** claude/gems-representation-check-db4r0i  
 **Investigation Status:** COMPLETE  
 
+> **Note (protocol deviation in a later phase):** This provenance report predates the blind protocol, and its git history scan (Sections 2 and 10) was not part of the blind analysis. The later blind structural fingerprint of the same artifact did review the surrounding git log, which its protocol prohibited. See "PROTOCOL DEVIATION" in `test-track/DIFFERENTIAL_HYPOTHESIS_ANALYSIS.md`.
+
 ---
 
 ## 1. Artifact Identity
