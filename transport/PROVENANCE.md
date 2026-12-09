@@ -58,7 +58,7 @@ same 20 are accepted by the "control" path that bypasses the gateway; the
 - **Experiment script removed.** `experiments/run_experiment.py` was broken and was moved to the Graveyard repo on 2026-11-19. The
   hostile-corpus tests in `tests/` are the verification.
 - **Not wired into the package.** `transport/` is not on `pyproject.toml`'s
-  path and is not imported by `src/gems/` or the `tests/` suite.
+  path and is not imported by `src/gems/`. Some tests in `tests/` import it by adding `transport/` to `sys.path`, and skip when `conservation_kernel` is not installed.
 - **Overlaps `src/gems/` without reconciliation** — both define contracts, a
   registry, and a TIE adapter, by different designs. Choosing between them is
   future work.

@@ -11,9 +11,32 @@ Executable **reconstruction baseline** from the GEMS-FER-1.0 forensic package. M
 - **Depended on by.** observe-perceive's `gems_governance_adapter`, through its optional `chain` extra, which pins GEMS `f7d40fc` (re-checked 2026-11-17; see section 1).
 - **Fail behavior.** Closed on its few checks: unknown capability raises `LookupError`, missing provenance raises `ValueError`. Nothing enforces human sovereignty in production.
 
+## Quick start, tests and docs index
+
+Python 3.11 or newer. From a checkout: `pip install -e '.[dev]'` (this brings the pinned `conservation-kernel`), then `pytest`. Re-run 2026-12-09 (section 2): 178 passed, 6 skipped, 0 failed. The skips are the tests that need the optional CNS or TIE installs, which `[dev]` does not bring.
+
+Route one capability and run it with the mock executor (run in a throwaway copy 2026-12-09; no model is called):
+
+```python
+from gems.contracts import Artifact, Authority, EpistemicStatus, GemSpec, Origin, Provenance
+from gems.core.coordinator import WorkflowCoordinator
+from gems.core.registry import GemRegistry
+
+registry = GemRegistry()
+registry.register(GemSpec(name="analyzer", purpose="Analyzes input", capabilities=("analyze",)))
+provenance = Provenance(source_id="me", origin=Origin.HUMAN,
+                        epistemic_status=EpistemicStatus.EXPLICIT, authority=Authority.OBSERVATION)
+handoff = WorkflowCoordinator(registry).execute_capability("analyze", Artifact(content="hello", provenance=provenance))
+print(handoff.recipient, "|", handoff.artifacts[0].content)   # analyzer | analyzer processed: hello
+```
+
+How to read the 0.85: it is the constant `quality_score` the mock executor stamps on every result (`MockGemExecutor(quality_score=0.85)`). It is not a measured quality and says nothing about any Gem's output. The 85.0% in `test-track/PHASE2_EXECUTION_LOG.md` is that same constant.
+
+Docs index: [`STACK.md`](STACK.md) (stack role), [`prompts/README.md`](prompts/README.md) (recovered prompt files), [`transport/README.md`](transport/README.md) and [`transport/PROVENANCE.md`](transport/PROVENANCE.md) (the unwired gateway), `docs/` (design and routing notes; the last line of this README says `docs/` overclaims), `test-track/` (recorded analysis runs, not part of the test suite).
+
 ## 1. Pipeline Position & Role
 
-**RESEARCH / RECONSTRUCTION.** Off the orchestrator path. Re-checked 2026-11-17: observe-perceive's optional extra `chain` pins GEMS **`f7d40fc`** (GEMS PR #13, the HUMAN-origin allowlist), which is on GEMS main, 9 commits behind its head `8e4ba48`. Its `gems_governance_adapter.py` uses `GovernanceValidator`, which exists at the pin and at head. Its 16 adapter tests pass at the pin and with GEMS main installed in its place (EXECUTED 2026-11-17). So GEMS main does not break the hub today.
+**RESEARCH / RECONSTRUCTION.** Off the orchestrator path. Re-checked 2026-11-17: observe-perceive's optional extra `chain` pins GEMS **`f7d40fc`** (GEMS PR #13, the HUMAN-origin allowlist), which is on GEMS main, 9 commits behind the head `8e4ba48` of 2026-11-17 and 34 commits behind the head `72812fc` (counted 2026-12-09). Its `gems_governance_adapter.py` uses `GovernanceValidator`, which exists at the pin and at head. Its 16 adapter tests pass at the pin and with GEMS main installed in its place (EXECUTED 2026-11-17). So GEMS main does not break the hub today.
 
 Earlier text here said the hub pinned `273aeea` and that the head of GEMS main would break about 16 hub tests. That described the hub's older adapter, which imported `HumanAuthorityGuard`, `HandoffValidator` and `governance/constitution.py`; GEMS deleted those and the hub's adapter was rewritten. The commit ids in that older text (`273aeea`, `bb4cf40`) and the id `f70da70` come from before GEMS main's history was rewritten and are not on main. The same commits are now `91ddb52`, `55b9e38` and `f7d40fc` (VERIFIED by commit subject and date).
 
@@ -38,6 +61,7 @@ EXECUTED 2026-11-17 at `8e4ba48`, Python 3.13, each run in its own fresh environ
 
 - Bare checkout with pytest only: 1 failed, 122 passed, 6 skipped.
 - This package installed (which brings the pinned kernel), no CNS, no TIE: 1 failed, 178 passed, 5 skipped.
+- Re-run 2026-12-09 at `72812fc` (Python 3.13), no CNS, no TIE: bare checkout with pytest only, 122 passed, 7 skipped, 0 failed; this package installed with the pinned kernel, 178 passed, 6 skipped, 0 failed. The one failure above is gone because that test now skips without CNS.
 - Before the CNS pin moved to v4.1.0 (2026-11-20), the way CI ran it (kernel `cc42d3f`, TIE `895ce7e`, CNS v4.0.0, `GEMS_REQUIRE_TRANSPORT=1`): 244 passed, 0 skipped.
 - The same with the kernel and TIE at their mains (`8ed1636`, `7619b95`) and CNS v4.1.0: 244 passed.
 
@@ -72,8 +96,8 @@ TIE  --TIEPackageSource reads a TIE package (transport/ only); the old adapter s
 ## 8. Connecting to CNS (optional)
 
 GEMS stands alone: no runtime dependency on CNS, nothing imported from CNS when
-either package loads. Without CNS the connector tests skip and one test fails
-(section 2); the rest of the suite passes. If CNS
+either package loads. Without CNS the connector tests skip
+(section 2; the one test that failed on 2026-11-17 now skips, checked 2026-12-09); the rest of the suite passes. If CNS
 is present, two connectors express GEMS's verdicts as CNS gate results so they
 can be resolved alongside gates from other repositories. Native verdicts and
 behavior are unchanged.
