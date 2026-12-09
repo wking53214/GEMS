@@ -6,7 +6,7 @@ Gem infrastructure from evidence (`../src/gems/`), this builds the one thing
 transport boundary.
 
 See [`PROVENANCE.md`](PROVENANCE.md) for where it came from, what was changed
-to land it, and its gaps (no unit tests; not wired into the package).
+to land it, and its gaps (not wired into the package; its tests are in `../tests/`, which put `transport/` on `sys.path` and skip when `conservation_kernel` is not installed).
 
 ## The idea
 
