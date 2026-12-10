@@ -1,8 +1,8 @@
-# `transport/` — enforced conservation gateway (salvaged, unwired)
+# `transport/`: enforced conservation gateway (salvaged, unwired)
 
 An earlier, **independent** GEMS direction: instead of reconstructing the
 Gem infrastructure from evidence (`../src/gems/`), this builds the one thing
-`conservation_kernel` says a library cannot provide for itself — an enforced
+`conservation_kernel` says a library cannot provide for itself: an enforced
 transport boundary.
 
 See [`PROVENANCE.md`](PROVENANCE.md) for where it came from, what was changed
@@ -30,7 +30,7 @@ bypasses it.
 ```text
 gems_transport/
   transport.py       ConservationGateway, GatewayReconstruction
-  pipeline.py        Pipeline — only forwards accepted artifacts
+  pipeline.py        Pipeline: only forwards accepted artifacts
   contracts.py       GEMS/0.1 wire contracts (proposal/record/decision/result)
   registry.py        GemRegistry allow-list, append-only TransformationLedger
   artifact.py        re-exports the kernel Artifact model + lineage refs

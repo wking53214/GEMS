@@ -5,10 +5,10 @@ Executable **reconstruction baseline** from the GEMS-FER-1.0 forensic package. M
 ## Role Within ≡TACK
 
 - **What it is.** A reconstruction baseline: small frozen contracts, a router, a mock workflow coordinator, a provenance validator, and a separate unwired `transport/` gateway around Conservation_Kernel. Research, off the orchestrator path. No model is called anywhere in this repo: there is no network or model-provider code in `src/gems`, `transport/` or `test-track/` (INSPECTED 2026-11-17), and the default executor is a mock.
-- **Authority matrix.** Evaluation only, in `GovernanceValidator` (provenance required; a non-human artifact may not claim human authorization). `src/gems` does not define policy, enforce, authorize, authenticate or generate durable evidence (no hashing in `src/gems`). Authority is a label: an artifact whose origin is written as `human` may claim human authorization, and nothing checks who wrote it (EXECUTED 2026-11-17). `transport/` is different: its `ConservationGateway` refuses a submission the kernel does not accept, refuses to be built without the deployer's guards unless two opt-out flags are passed (EXECUTED: `UnguardedKernelError`), and keeps an append-only ledger that is not authenticated. It is not wired into `src/gems` and nothing in this repo runs it outside tests.
+- **Authority matrix.** Evaluation only, in `GovernanceValidator` (provenance required; a non-human artifact may not claim human authorization). `src/gems` does not define policy, enforce, authorize, authenticate or generate durable evidence (no hashing in `src/gems`). Authority is a label: an artifact whose origin is written as `human` may claim human authorization, and nothing checks who wrote it (EXECUTED 2026-11-17). `transport/` is different: its `ConservationGateway` refuses a submission the kernel does not accept, refuses to be built without the deployer's guards unless two opt-out flags are passed (`allow_unguarded_roots`, `allow_unguarded_evidence`; EXECUTED: `UnguardedKernelError`), refuses an authorization unless the deployer names `trusted_humans` or passes a third flag, `allow_untrusted_humans` (`transport/gems_transport/transport.py`), and keeps an append-only ledger that is not authenticated. It is not wired into `src/gems` and nothing in this repo runs it outside tests.
 - **Does not own.** Running real agents (the mock executor echoes input and stamps a fixed quality score), the TIE integration beyond its source adapter, or the orchestrator path.
-- **Depends on.** `conservation-kernel` for `transport/`, pinned by git commit in `pyproject.toml`. CNS is optional (section 8).
-- **Depended on by.** observe-perceive's `gems_governance_adapter`, through its optional `chain` extra, which pins GEMS `f7d40fc` (re-checked 2026-11-17; see section 1).
+- **Depends on.** `conservation-kernel`, pinned by git commit in `pyproject.toml` as a core dependency (only `transport/` imports it). CNS is optional (section 8).
+- **Depended on by.** observe-perceive's `gems_governance_adapter`, through its optional `chain` extra, which pins GEMS `f7d40fc` (re-checked 2026-11-17; see section 1). sentinel_os also carries a near-verbatim vendored copy of `transport/gems_transport/` (`sentinel_os/conservation/transport/` in that repository); it is a copy, not a dependency, and can drift from this one.
 - **Fail behavior.** Closed on its few checks: unknown capability raises `LookupError`, missing provenance raises `ValueError`. Nothing enforces human sovereignty in production.
 
 ## Quick start, tests and docs index
@@ -32,11 +32,11 @@ print(handoff.recipient, "|", handoff.artifacts[0].content)   # analyzer | analy
 
 How to read the 0.85: it is the constant `quality_score` the mock executor stamps on every result (`MockGemExecutor(quality_score=0.85)`). It is not a measured quality and says nothing about any Gem's output. The 85.0% in `test-track/PHASE2_EXECUTION_LOG.md` is that same constant.
 
-Docs index: [`STACK.md`](STACK.md) (stack role), [`prompts/README.md`](prompts/README.md) (recovered prompt files), [`transport/README.md`](transport/README.md) and [`transport/PROVENANCE.md`](transport/PROVENANCE.md) (the unwired gateway), `docs/` (design and routing notes; the last line of this README says `docs/` overclaims), `test-track/` (recorded analysis runs, not part of the test suite).
+Docs index: [`STACK.md`](STACK.md) (stack role), [`prompts/README.md`](prompts/README.md) (recovered prompt files), [`transport/README.md`](transport/README.md) and [`transport/PROVENANCE.md`](transport/PROVENANCE.md) (the unwired gateway), `docs/` (design and routing notes; the last line of this README says `docs/` overclaims), `test-track/` (recorded analysis runs; its `harness/engine_v2.py` is imported by `tests/test_engine_v2_real_gems.py`, so that part runs in the suite). The root-level reports `UPGRADE_PROGRESS_REPORT.md` and `GHOST_TOOLS_UPGRADE.md` are historical status claims and overclaim like `docs/`.
 
 ## 1. Pipeline Position & Role
 
-**RESEARCH / RECONSTRUCTION.** Off the orchestrator path. Re-checked 2026-11-17: observe-perceive's optional extra `chain` pins GEMS **`f7d40fc`** (GEMS PR #13, the HUMAN-origin allowlist), which is on GEMS main, 9 commits behind the head `8e4ba48` of 2026-11-17 and 34 commits behind the head `72812fc` (counted 2026-12-09). Its `gems_governance_adapter.py` uses `GovernanceValidator`, which exists at the pin and at head. Its 16 adapter tests pass at the pin and with GEMS main installed in its place (EXECUTED 2026-11-17). So GEMS main does not break the hub today.
+**RESEARCH / RECONSTRUCTION.** Off the orchestrator path. Re-checked 2026-11-17: observe-perceive's optional extra `chain` pins GEMS **`f7d40fc`** (GEMS PR #13, the HUMAN-origin allowlist), which is on GEMS main, 9 commits behind the head `8e4ba48` of 2026-11-17 and 38 commits behind `bb430ad`, the head on 2026-12-10 (`git rev-list --count f7d40fc..bb430ad`). Its `gems_governance_adapter.py` uses `GovernanceValidator`, which exists at the pin and at head. Its 16 adapter tests pass at the pin and with GEMS main installed in its place (EXECUTED 2026-11-17). So GEMS main does not break the hub today.
 
 Earlier text here said the hub pinned `273aeea` and that the head of GEMS main would break about 16 hub tests. That described the hub's older adapter, which imported `HumanAuthorityGuard`, `HandoffValidator` and `governance/constitution.py`; GEMS deleted those and the hub's adapter was rewritten. The commit ids in that older text (`273aeea`, `bb4cf40`) and the id `f70da70` come from before GEMS main's history was rewritten and are not on main. The same commits are now `91ddb52`, `55b9e38` and `f7d40fc` (VERIFIED by commit subject and date).
 
@@ -53,9 +53,9 @@ Earlier text here said the hub pinned `273aeea` and that the head of GEMS main w
 
 Enums: `EpistemicStatus{explicit,inferred,unknown,conflicted}`, `Origin{human,ai,joint,uncertain}`, `Authority{observation,analysis,proposal,human_authorization}`. Several members reserved/tests-only.
 
-`transport/`: `ConservationGateway` around Conservation Kernel; `BaseGem.transform` → `NotImplementedError`. pyproject declares `conservation-kernel` **for transport only**.
+`transport/`: `ConservationGateway` around Conservation Kernel; `BaseGem.transform` → `NotImplementedError`. pyproject declares `conservation-kernel` as a core dependency, installed with every install; only `transport/` imports it.
 
-Docs outmass the code: about 860 KB of Markdown against about 160 KB of Python in `src/` and `transport/` (measured 2026-11-17). The suite proves dataclasses are frozen and the router is alphabetical, among other checks.
+Docs outmass the code: about 1.0 MB of Markdown against about 160 KB of Python in `src/` and `transport/` (tracked files at `bb430ad`, measured 2026-12-10). The suite proves dataclasses are frozen and the router is alphabetical, among other checks.
 
 EXECUTED 2026-11-17 at `8e4ba48`, Python 3.13, each run in its own fresh environment:
 
@@ -65,7 +65,7 @@ EXECUTED 2026-11-17 at `8e4ba48`, Python 3.13, each run in its own fresh environ
 - Before the CNS pin moved to v4.1.0 (2026-11-20), the way CI ran it (kernel `cc42d3f`, TIE `895ce7e`, CNS v4.0.0, `GEMS_REQUIRE_TRANSPORT=1`): 244 passed, 0 skipped.
 - The same with the kernel and TIE at their mains (`8ed1636`, `7619b95`) and CNS v4.1.0: 244 passed.
 
-`tests/test_governance_authority.py::test_cns_verdict_is_breach_not_pass_for_ai_authorization_claim` skips when CNS is absent (it failed before 2026-11-19). The 244 recorded here on 2026-11-15 needs all three siblings installed, not the kernel alone. The transport experiment script, which stopped with an `AttributeError` (EXECUTED 2026-11-17), was moved to the Graveyard repo on 2026-11-19; the hostile-corpus tests in the suite pass. Not run: GitHub CI, Python 3.11 (CI's version).
+`tests/test_governance_authority.py::test_cns_verdict_is_breach_not_pass_for_ai_authorization_claim` skips when CNS is absent (it failed before 2026-11-19). The 244 recorded here on 2026-11-15 needs all three siblings installed, not the kernel alone. The transport experiment script, which stopped with an `AttributeError` (EXECUTED 2026-11-17), was moved to the Graveyard repo on 2026-11-19; the hostile-corpus tests in the suite pass. GitHub CI (`.github/workflows/tests.yml`: Python 3.11, kernel `cc42d3f`, TIE `fa2a418`, CNS v4.4.0, `GEMS_REQUIRE_TRANSPORT=1` so a skip fails the run) passed at `bb430ad` on 2026-12-09 with 244 passed (run 48407180888).
 
 ## 3. What It Does NOT Do / Non-Goals
 
@@ -118,7 +118,11 @@ not work: no package of that name is published.
 
 - `gems.cns_connector` covers `GovernanceValidator` in `src/gems`.
 - `gems_transport.cns_connector` covers the `transport/` gateway (put
-  `transport/` and `conservation-kernel` on the path, as for the experiment).
+  `transport/` and `conservation-kernel` on the path, for example `PYTHONPATH=transport`
+  with the kernel installed).
+
+A sketch, not runnable as written: `artifact`, `gateway`, `input_artifact`, `request` and
+`proposal` stand for the caller's own objects.
 
 ```python
 from gems.cns_connector import validate_to_cns
@@ -162,4 +166,4 @@ step there, so an accepted candidate is promoted.
 Without CNS installed, the connectors' functions raise `CnsNotInstalled` with
 the install command, before anything is judged. Nothing else changes.
 
-Apache-2.0. Evidence boundary in this README is the contract; `docs/` overclaims.
+Apache-2.0. Evidence boundary in this README is the contract; `docs/` and the root-level reports (`UPGRADE_PROGRESS_REPORT.md`, `GHOST_TOOLS_UPGRADE.md`) overclaim.
