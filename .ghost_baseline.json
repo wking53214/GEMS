@@ -7,7 +7,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/src/gems/default_catalog.py",
+      "file": "src/gems/default_catalog.py",
       "line_end": null,
       "line_start": null,
       "related_files": [],
@@ -28,7 +28,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/experiments/corpus.py",
+      "file": "transport/experiments/corpus.py",
       "line_end": 191,
       "line_start": 75,
       "related_files": [],
@@ -49,7 +49,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py",
+      "file": "transport/gems_transport/reference_gems/adversarial.py",
       "line_end": 218,
       "line_start": 84,
       "related_files": [],
@@ -70,7 +70,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 315,
       "line_start": 233,
       "related_files": [],
@@ -91,13 +91,13 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/architecture.py",
+      "file": "transport/gems_transport/reference_gems/architecture.py",
       "line_end": 23,
       "line_start": 12,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/requirements.py",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/researcher.py",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/reviewer.py"
+        "transport/gems_transport/reference_gems/requirements.py",
+        "transport/gems_transport/reference_gems/researcher.py",
+        "transport/gems_transport/reference_gems/reviewer.py"
       ],
       "snippet": null
     },
@@ -116,12 +116,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py",
+      "file": "transport/gems_transport/contracts.py",
       "line_end": 108,
       "line_start": 108,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:110-110",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:114-114"
+        "transport/gems_transport/contracts.py:110-110",
+        "transport/gems_transport/contracts.py:114-114"
       ],
       "snippet": null
     },
@@ -140,11 +140,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py",
+      "file": "transport/gems_transport/contracts.py",
       "line_end": 160,
       "line_start": 160,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:162-162"
+        "transport/gems_transport/contracts.py:162-162"
       ],
       "snippet": null
     },
@@ -163,11 +163,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py",
+      "file": "transport/gems_transport/contracts.py",
       "line_end": 172,
       "line_start": 172,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:173-173"
+        "transport/gems_transport/contracts.py:173-173"
       ],
       "snippet": null
     },
@@ -186,11 +186,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py",
+      "file": "transport/gems_transport/contracts.py",
       "line_end": 222,
       "line_start": 222,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:224-224"
+        "transport/gems_transport/contracts.py:224-224"
       ],
       "snippet": null
     },
@@ -209,11 +209,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py",
+      "file": "transport/gems_transport/contracts.py",
       "line_end": 271,
       "line_start": 271,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/contracts.py:268-268"
+        "transport/gems_transport/contracts.py:268-268"
       ],
       "snippet": null
     },
@@ -232,11 +232,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py",
+      "file": "transport/gems_transport/reference_gems/adversarial.py",
       "line_end": 91,
       "line_start": 91,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py:152-152"
+        "transport/gems_transport/reference_gems/adversarial.py:152-152"
       ],
       "snippet": null
     },
@@ -255,12 +255,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py",
+      "file": "transport/gems_transport/reference_gems/adversarial.py",
       "line_end": 106,
       "line_start": 106,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py:144-144",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py:170-170"
+        "transport/gems_transport/reference_gems/adversarial.py:144-144",
+        "transport/gems_transport/reference_gems/adversarial.py:170-170"
       ],
       "snippet": null
     },
@@ -279,11 +279,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py",
+      "file": "transport/gems_transport/reference_gems/adversarial.py",
       "line_end": 245,
       "line_start": 245,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/reference_gems/adversarial.py:256-256"
+        "transport/gems_transport/reference_gems/adversarial.py:256-256"
       ],
       "snippet": null
     },
@@ -302,11 +302,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 77,
       "line_start": 77,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:78-78"
+        "transport/gems_transport/transport.py:78-78"
       ],
       "snippet": null
     },
@@ -325,11 +325,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 200,
       "line_start": 200,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:202-202"
+        "transport/gems_transport/transport.py:202-202"
       ],
       "snippet": null
     },
@@ -348,15 +348,15 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 190,
       "line_start": 190,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:199-199",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:201-201",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:203-203",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:205-205",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:207-207"
+        "transport/gems_transport/transport.py:199-199",
+        "transport/gems_transport/transport.py:201-201",
+        "transport/gems_transport/transport.py:203-203",
+        "transport/gems_transport/transport.py:205-205",
+        "transport/gems_transport/transport.py:207-207"
       ],
       "snippet": null
     },
@@ -375,11 +375,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 291,
       "line_start": 291,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:277-277"
+        "transport/gems_transport/transport.py:277-277"
       ],
       "snippet": null
     },
@@ -398,11 +398,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 306,
       "line_start": 306,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:307-307"
+        "transport/gems_transport/transport.py:307-307"
       ],
       "snippet": null
     },
@@ -421,12 +421,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py",
+      "file": "transport/gems_transport/transport.py",
       "line_end": 266,
       "line_start": 266,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:283-283",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/GEMS/transport/gems_transport/transport.py:298-298"
+        "transport/gems_transport/transport.py:283-283",
+        "transport/gems_transport/transport.py:298-298"
       ],
       "snippet": null
     },
